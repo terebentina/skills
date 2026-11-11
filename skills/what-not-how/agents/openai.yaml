@@ -1,0 +1,6 @@
+interface:
+  display_name: "What Not How"
+  short_description: "Confirm desired behavior, then implement it."
+  default_prompt: "Use $what-not-how to clarify the behavior I want, confirm your understanding with me, then implement it."
+policy:
+  allow_implicit_invocation: false
