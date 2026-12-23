@@ -19,4 +19,6 @@ Protect consequential behavior, not implementation steps. BDD-style scenarios ma
 
 A test earns its place when a plausible harmful change makes it fail while a behavior-preserving refactor leaves it green. Prefer existing coverage over duplicates. Remove tests that assert mocks echo inputs, private calls, copies, incidental defaults, wording, or code structure; use a throwaway smoke check instead when a permanent test would add no protection. Do not weaken coverage of consequential security, financial, or data-integrity rules to meet a test count.
 
+Before keeping a new test, break the exact behavior its name claims and see it fail. If it still passes, fix the assertion. A regression test seen failing before its fix already meets this.
+
 Report the chosen seam, protected rule(s), and verification evidence. If no new test is warranted, say what existing coverage or smoke check protects the change.
