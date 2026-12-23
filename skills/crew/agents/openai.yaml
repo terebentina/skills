@@ -1,0 +1,6 @@
+interface:
+  display_name: "Crew"
+  short_description: "Build a risky change with a crew of agents"
+  default_prompt: "Use $crew with ticket ABC-123 to build the change and learn from the run."
+policy:
+  allow_implicit_invocation: false

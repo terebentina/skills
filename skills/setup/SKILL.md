@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Configure the issue tracker, triage labels, and domain docs for these engineering skills. Use only when the user asks for setup.
+description: Configure the issue tracker, triage labels, domain docs, and crew records for these engineering skills. Use only when the user asks for setup.
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker.** Where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels.** The strings used for the five canonical triage roles
 - **Domain docs.** Where `CONTEXT.md` and ADRs live, and the consumer rules for reading them
+- **Crew records.** Where the `crew` skill keeps its run notes and its ledger of improvements
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -27,13 +28,16 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/agents/`. Does this skill's prior output already exist?
 - `.scratch/`. Sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
+- Is the `crew` skill installed? Check the same way. This decides whether Section D runs at all.
 - Monorepo signals such as `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or packages under `packages/*` with their own `src/` directories. Offer multi-context setup only when these signals exist.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo, Section D when `crew` isn't installed).
+
+When the repo already has output from an earlier setup, offer to run only the sections whose file is missing, and leave the rest unchanged.
 
 **Section A. Issue tracker.**
 
@@ -63,12 +67,23 @@ On **yes**, write them as-is. On **no**, collect the existing label for each rol
 
 Offer **multi-context** only when exploration found monorepo signals. This layout uses a root `CONTEXT-MAP.md` that points to per-context `CONTEXT.md` files. Confirm which layout the user wants.
 
+**Section D. Crew records.** Skip this section entirely if the `crew` skill isn't installed.
+
+> Explainer: `crew` writes notes for each run, and keeps a ledger: one list of proposed improvements that later runs check. Both can contain private project details.
+
+Ask for the two locations separately:
+
+1. **Run notes.** Recommend `.scratch/crew/` in this repo. The user can choose any other folder.
+2. **Ledger.** Recommend `~/.local/share/crew/LEDGER.md`, one file for all projects, because lessons about the workflow apply to every project. If the user wants each project to learn on its own, offer `LEDGER.md` in the run notes folder. If the user already has a ledger in another project, use the same path.
+
+For a location inside the repo, run `git check-ignore`. If it is not ignored, ask whether to add it to `.gitignore` or to commit the records. Warn the user before records are committed to a public repo.
+
 ### 3. Confirm and edit
 
 Show the user a draft of:
 
 - The shared `## Agent skills` block to add to `AGENTS.md` and `CLAUDE.md`
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
+- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/triage-labels.md` (only when `triage` is installed), and `docs/agents/crew.md` (only when `crew` is installed)
 
 Let them edit before writing.
 
@@ -103,9 +118,13 @@ The block:
 ### Wayfinder operations
 
 [one-line summary of where wayfinder operations are tracked]. See `docs/agents/wayfinder-operations.md`.
+
+### Crew records
+
+[one-line summary of where run notes and the ledger live]. See `docs/agents/crew.md`.
 ```
 
-Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
+Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted. The same applies to the `### Crew records` sub-block and `docs/agents/crew.md` with `crew` and Section D.
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
@@ -116,9 +135,10 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [triage-labels.md](./triage-labels.md). Label mapping (only if `triage` is installed)
 - [domain.md](./domain.md). Domain doc consumer rules + layout
 - [wayfinder-operations.md](./wayfinder-operations.md) - mandatory rules for the wayfinder skill
+- [crew.md](./crew.md). Locations of the crew's run notes and ledger (only if `crew` is installed)
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later. Re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later. Re-running this skill is only necessary if they want to switch issue trackers, set up a skill they installed later, or restart from scratch.
