@@ -32,6 +32,8 @@ These rules apply to every agent that starts another agent, at any depth.
 
 Give each agent the absolute path to its brief, the absolute path to this file, the run folder, and the specifics of its job. The specifics must stand alone, because the agent sees nothing of your conversation.
 
+Tell every agent: outside its scratch folder, delete only what it saw was absent before its command ran. Otherwise leave it and report it, including caches and downloads.
+
 ## Process
 
 ### 1. Prepare
@@ -63,7 +65,7 @@ Give each agent the absolute path to its brief, the absolute path to this file, 
 2. Read the whole diff yourself and rerun every check. An agent's report is not evidence.
 3. Have the guardian and a new reviewer review the diff at the same time. Do not resume an agent as the reviewer, and do not give the reviewer your conclusions.
 4. Decide on each finding, and send the accepted ones to one executor.
-5. Give the guardian one last bounded pass over what changed since its review, including the docs. Have the reviewer confirm the fixes for its own findings.
+5. If the review led to an edit, give the guardian one last bounded pass over what changed since its review, including the docs. Have the reviewer confirm the fixes for its own findings.
 
 ### 5. Verify
 
