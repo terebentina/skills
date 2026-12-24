@@ -19,3 +19,5 @@ The contract holds what the executors cannot settle with each other. Write only 
 - Each helper that it requires exists in the installed version, or is listed as new.
 - Each required helper or method also works at the real data size.
 - Each acceptance criterion in the ticket has an owner.
+- Each item that the catalogue marks as not analysed or not checked has an outcome: settled by a probe, rejected with a reason, or recorded as a risk.
+- A probe of a handover, rebalance or shutdown ran with work in progress and new input arriving, and the instance under test both lost and gained work.

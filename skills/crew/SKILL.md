@@ -80,7 +80,7 @@ Tell every agent: outside its scratch folder, delete only what it saw was absent
 
 ### 7. Finish
 
-1. Confirm that no agent and no command started by one is still running. Stop only what the crew started.
+1. Confirm that no agent and no command started by one is still running. Stop only what the crew started. Remove a test container with its anonymous volumes (`rm -f -v`), and include volumes in this check.
 2. Report to the user:
    - the outcome, the checks you ran, and what is still open
    - every place where the code drifts from existing patterns, with the reason
