@@ -45,6 +45,8 @@ Date, repo, branch, result:
 
 Write "not recorded" for a number you do not have.
 
+Tokens: sum output, cache read and cache write over each transcript, not the host's figure for the last turn. Advisor usage is not always recorded; mark its sum as a lower bound.
+
 ## LEDGER.md
 
 One row for each proposal. Several projects can share one ledger, so name a run as `<project>/<run folder>`.

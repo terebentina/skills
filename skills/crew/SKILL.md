@@ -32,6 +32,8 @@ These rules apply to every agent that starts another agent, at any depth.
 
 Give each agent the absolute path to its brief, the absolute path to this file, the run folder, and the specifics of its job. The specifics must stand alone, because the agent sees nothing of your conversation.
 
+Agents may share one scratchpad. Name a new folder in it in each agent's prompt; only that is its scratch folder.
+
 Tell every agent: outside its scratch folder, delete only what it saw was absent before its command ran. Otherwise leave it and report it, including caches and downloads.
 
 ## Process
@@ -70,8 +72,9 @@ Tell every agent: outside its scratch folder, delete only what it saw was absent
 ### 5. Verify
 
 1. Run every check again on the final files, with the versions and the runtime that production uses.
-2. If the change has a setting, check the behavior with the setting off as well as on.
-3. Ask your advisor for a last look, and check its claims before you act on them.
+2. A check of a fix counts only if the same check, with the same timing and input, showed the defect on the build before the fix. Take both from the reviewer's reproduction.
+3. If the change has a setting, check the behavior with the setting off as well as on.
+4. Ask your advisor for a last look, and check its claims before you act on them.
 
 ### 6. Learn
 
