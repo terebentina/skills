@@ -19,6 +19,8 @@ Get a second opinion before you settle on a design, when you are stuck, and befo
 
 If you have an advisor tool, use it. Otherwise start one read-only agent as your advisor, and keep asking that same agent. Follow "Starting agents" in [SKILL.md](./SKILL.md) for it and for any other agent you start. Give it the evidence rather than your conclusion. You decide, and you report advice that you rejected.
 
+In a fix round, ask before you edit. Do what its answer needs to make a fix right; report further checks it suggests and leave them to the orchestrator.
+
 ## Before you report
 
 Run all verification commands. Stop every process you started. Remove your temporary files from the worktree.
