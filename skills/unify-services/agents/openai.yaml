@@ -1,0 +1,6 @@
+interface:
+  display_name: "Unify Services"
+  short_description: "Find code that sibling services should share"
+  default_prompt: "Use $unify-services to find code that our services should share and propose tickets."
+policy:
+  allow_implicit_invocation: false

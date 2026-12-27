@@ -40,6 +40,13 @@ Executors write the code and each has an advisor. A guardian checks it against e
 Whichever agent starts another one chooses its model and effort.
 It runs only when explicitly invoked. Run `/setup` in the repo first to choose where the crew keeps its run notes and its list of proposed improvements.
 
+## Unify services
+
+Run `/unify-services [services, folder, or area]` to find code that sibling services each carry their own copy of.
+It compares only live services, checks each finding against the code and its history, and reports what is worth sharing.
+It files a ticket in your issue tracker for each one you approve, and changes no code.
+It runs only when explicitly invoked. Run `/setup` in the repo first to choose the issue tracker.
+
 ## Thanks
 
 Thanks to [Matt Pocock](https://github.com/mattpocock) for his teaching and original skills.
