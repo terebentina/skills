@@ -36,7 +36,8 @@ It runs only when explicitly invoked. With no description, it asks you to provid
 ## Crew
 
 Run `/crew <ticket or description>` to build one risky or cross-cutting change with several agents.
-Executors write the code and each has an advisor. A guardian checks it against existing patterns, a reviewer looks for defects, and an observer proposes improvements for the next run.
+Executors write the code and each has an advisor. A guardian checks it against existing patterns, a reviewer looks for defects, and an observer watches how the crew works together.
+The skill serves any kind of software work. A run proposes a change to it only for a teamwork problem that more than one project has shown, so most runs propose none.
 Whichever agent starts another one chooses its model and effort.
 It runs only when explicitly invoked. Run `/setup` in the repo first to choose where the crew keeps its run notes and its list of proposed improvements.
 

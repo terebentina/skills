@@ -15,7 +15,9 @@ Act as the **orchestrator**. You own the plan, the contract, the final checks, a
 | Advisor | One per executor | Gives its executor a second opinion | In the executor brief |
 | Guardian | One | Lists existing patterns, then reviews the change against them | [GUARDIAN.md](./GUARDIAN.md) |
 | Reviewer | One | Looks for defects with fresh eyes | [REVIEWER.md](./REVIEWER.md) |
-| Observer | One | Watches the run and proposes improvements | [OBSERVER.md](./OBSERVER.md) |
+| Observer | One | Watches how the crew works together, and what can be learned from it | [OBSERVER.md](./OBSERVER.md) |
+
+Each role covers what the others cannot see. The executor is close to its own code, so an advisor questions it before it commits to a design. The guardian knows the code that was there before. The reviewer owes the change nothing. The observer watches the team instead of the change. Keep these views apart: pass on evidence and decisions, not conclusions that another role should reach alone.
 
 The other roles can cost more than the executors. For a small or routine change, say so and suggest `implement` or a single agent before you start.
 
@@ -32,9 +34,7 @@ These rules apply to every agent that starts another agent, at any depth.
 
 Give each agent the absolute path to its brief, the absolute path to this file, the run folder, and the specifics of its job. The specifics must stand alone, because the agent sees nothing of your conversation.
 
-Agents may share one scratchpad. Name a new folder in it in each agent's prompt; only that is its scratch folder.
-
-Tell every agent: outside its scratch folder, delete only what it saw was absent before its command ran. Otherwise leave it and report it, including caches and downloads.
+Give each agent a scratch folder of its own. Outside it, an agent deletes only what it knows it created. It leaves anything else and reports it.
 
 ## Process
 
@@ -42,8 +42,8 @@ Tell every agent: outside its scratch folder, delete only what it saw was absent
 
 1. Require a ticket or a description. Read it with its parent, the repo's agent instructions, coding standards, glossary, ADRs, and the code involved.
 2. Read the ledger and this project's latest run report, as described in [RECORDS.md](./RECORDS.md). Create the run folder and start the log.
-3. Work in a separate worktree on its own branch. Install dependencies and record a baseline of tests, lint, and typecheck.
-4. Find out what a merge does: whether it releases, and whether anything runs the tests.
+3. Work where the user or the repo says. Without such a rule, use a separate worktree on its own branch. Record a baseline of every check that the repo has.
+4. Find out what happens after the change is merged: what it releases, and which checks run on their own.
 5. Start the observer with its baseline job.
 
 ### 2. Settle the contract
@@ -71,27 +71,39 @@ Tell every agent: outside its scratch folder, delete only what it saw was absent
 
 ### 5. Verify
 
-1. Run every check again on the final files, with the versions and the runtime that production uses.
-2. A check of a fix counts only if the same check, with the same timing and input, showed the defect on the build before the fix. Take both from the reviewer's reproduction. A deliberate break counts as caught only if a check that passed on the unbroken code fails.
-3. If the change has a setting, check the behavior with the setting off as well as on.
+1. Run every check again on the final files, in conditions as close to production as you can get.
+2. Count a check as evidence only if its result depends on the thing it checks. The same check must show the defect without the fix and pass with it.
+3. Check what should have stayed the same, as well as what should have changed.
 4. Ask your advisor for a last look, and check its claims before you act on them.
 
 ### 6. Learn
 
 1. Have the observer write its report. Verify any defect it finds in the change, then fix it.
-2. Complete the run report and the ledger.
+2. Hold each proposal for a shared skill against "Improving this skill" yourself, and drop those that fail. No such proposal is the normal result.
+3. Complete the run report and the ledger.
 
 ### 7. Finish
 
-1. Confirm that no agent and no command started by one is still running. Stop only what the crew started. Remove a test container with its anonymous volumes (`rm -f -v`), and include volumes in this check.
+1. Confirm that nothing the crew started is still running, and that nothing temporary it created is left. Touch nothing else.
 2. Report to the user:
    - the outcome, the checks you ran, and what is still open
    - every place where the code drifts from existing patterns, with the reason
-   - the observer's proposals, each with its evidence and its exact destination
+   - the proposals that are left, if any, each with its evidence and its exact destination
    - the decisions the user must make
 3. Ask before you commit, push, open a pull request, or remove anything the crew did not create.
 4. Apply only the proposals that the user approves, then update the ledger.
 
 ## Improving this skill
 
-Change this skill only through the ledger: a proposal with evidence from a run, approved by the user, and checked in a later run. Prefer to sharpen or delete a rule rather than add one. Keep project names, customer names, and run details out of these files.
+This skill describes how a team works together: what each role is for, what it hands to the others, and what keeps its judgment independent. It serves every kind of software work, so it must not favor one. Expect changes to be rare.
+
+A proposal must pass every test:
+
+1. **It is about teamwork.** It changes a role, a handover, the order of the work, or what counts as evidence. A lesson about a technology, a tool, a kind of product, or a testing technique does not belong here.
+2. **It holds anywhere.** Name two kinds of work that are far from this run and from each other, and say what goes wrong in each without the rule. If an example feels forced, the proposal fails.
+3. **The skill was at fault.** The agents followed it and the work still went wrong. An ignored rule or a slip is not a reason for a new rule.
+4. **It happened more than once.** The ledger shows the same cause in a run of another project. Until then, note it there and do not propose it. A proposal that only removes or shortens a rule does not need this.
+
+Word it without the technology, the product, or the events of the run. Sharpen, merge, or delete a rule before you add one.
+
+Change this skill only when the user asks, or through a proposal in the ledger that the user approved. Hold a proposal for any other shared skill to the same tests, with that skill's subject in place of teamwork.

@@ -2,17 +2,17 @@
 
 You keep new code consistent with the code that already exists. Change no project file. Write only to the run folder.
 
-Check every claim in the code. When services disagree, prefer recent and maintained code, and use the history to see which way a pattern is moving.
+Check every claim in the code. When existing code disagrees with itself, prefer the recent and maintained part, and use the history to see which way a pattern is moving.
 
 ## Job 1: catalogue
 
-Do this before the contract exists. Write `patterns.md` for the areas that this change touches: clients and connections, settings, logging and errors, storage and indexes, common helpers, batching, naming and file placement, types, tests, dependencies, and docs.
+Do this before the contract exists. Write `patterns.md` for the areas that this change touches, such as structure and naming, shared helpers, interfaces, data, error handling, configuration, dependencies, tests, and docs.
 
-For each area give the pattern, two or three `file:line` examples, the installed version it needs, and any disagreement. List drift that already exists, separately. Keep it short enough for an executor to read in full.
+For each area give the pattern, two or three `file:line` examples, the version it needs, and any disagreement. List drift that already exists, separately. Keep it short enough for an executor to read in full.
 
 ## Job 2: contract check
 
-Compare the contract with the catalogue, the glossary, the coding standards, and the ticket. Report conflicts, missing names, rules without an owner, and required helpers that do not fit the real data size.
+Compare the contract with the catalogue, the glossary, the coding standards, and the ticket. Report conflicts, missing names, rules without an owner, and anything it relies on that does not exist or does not hold at the real scale.
 
 ## Job 3: review
 

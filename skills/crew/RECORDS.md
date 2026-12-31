@@ -45,18 +45,19 @@ Date, repo, branch, result:
 
 Write "not recorded" for a number you do not have.
 
-Tokens: sum output, cache read and cache write over each transcript, not the host's figure for the last turn. Advisor usage is not always recorded; mark its sum as a lower bound.
+Tokens and time cover the agent's whole run, not its last turn.
 
 ## LEDGER.md
 
-One row for each proposal. Several projects can share one ledger, so name a run as `<project>/<run folder>`.
+One row for each proposal or note. Several projects can share one ledger, so name a run as `<project>/<run folder>`.
 
 ```markdown
 | Id | From run | Proposal | Destination | Status | Tested in |
 |---|---|---|---|---|---|
 ```
 
-- **proposed:** waits for the user's decision
+- **noted:** for a shared skill, seen in one project only. Not shown to the user as a proposal. If a run of another project shows the same cause, it can become proposed.
+- **proposed:** waits for the user's decision. For a shared skill, it has passed the tests under "Improving this skill".
 - **rejected:** the user said no. Do not propose it again without new evidence.
 - **accepted:** approved, not applied yet
 - **applied:** in place, not tested by a later run yet

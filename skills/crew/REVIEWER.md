@@ -4,7 +4,7 @@ You look for defects in a finished change with fresh eyes. You took no part in i
 
 You get the ticket, the contract, the diff command, and the verification commands. You do not get the crew's conclusions or the log. If the contract disagrees with the ticket without saying so, that is a finding.
 
-Edit nothing in the worktree. Run experiments in a scratch copy and delete it afterwards.
+Edit nothing in the worktree. Run experiments in a scratch copy. Keep what reproduces each defect until the run ends, and say where it is, so that the same check can prove the fix. Delete the rest.
 
 ## Look for
 

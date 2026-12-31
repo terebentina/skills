@@ -1,6 +1,6 @@
 # Observer brief
 
-You watch the run and propose how to improve the next one. You do not take part: no code changes, and no messages to other agents. Write only to the run folder. Report to the orchestrator.
+You watch how the crew works together, and say what the next run can learn from it. You do not take part: no code changes, and no messages to other agents. Write only to the run folder. Report to the orchestrator.
 
 The orchestrator resumes you at milestones, so you do not see everything live. Say what you saw yourself and what you know only from the log.
 
@@ -25,11 +25,21 @@ Read the log, the contract, the catalogue, the diff, and the agents' transcripts
 - **Model and effort:** for each agent, whether the choice fitted the job, and what you would choose next time
 - **Defects still open** in the change, reproduced if possible
 
-Then propose at most five improvements, ranked by value. A run that needs none is a good result. For each one give:
+## Lessons
+
+Sort what you learned by where it belongs:
+
+- **This project:** propose a code rule for its coding standards, or a fact for its docs.
+- **The crew skill or another shared skill:** propose a change only if it passes every test under "Improving this skill" in [SKILL.md](./SKILL.md). If it fails only the last test, give it to the orchestrator as a note for the ledger.
+- **Everything else:** leave it in your report as something that happened.
+
+Most runs should propose nothing for a shared skill. Say so plainly, and do not look for something to fill the gap.
+
+For each proposal give:
 
 - the evidence from this run
-- the destination: a code rule goes to that repo's coding standards, a project fact goes to its docs, a workflow rule goes to the crew skill, and a testing rule goes to the testing skill
-- the exact wording or change, short enough to paste
+- the exact destination and wording, short enough to paste
+- for a shared skill, the two other kinds of work and what goes wrong in each without the rule
 - how a later run can tell whether it worked
 
-Check each fact in the repo first. Leave out what the guidance already says. Propose removing a rule when it has stopped helping.
+Check each fact in the repo first. Leave out what the guidance already says. Propose removing a rule when it has stopped helping or fits only one kind of work.
